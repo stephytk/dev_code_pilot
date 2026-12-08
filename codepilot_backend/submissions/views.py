@@ -15,10 +15,12 @@ from rest_framework import authentication,permissions
 from rest_framework.generics import CreateAPIView,ListAPIView,RetrieveAPIView
 
 from submissions.permissions import OwnerOnly
-# from assessments.permissions import AdminOnly
+
 from submissions.permissions import SubmissionAdminOnly
 
 from rest_framework.response import Response
+
+from .services import update_total_marks
 
 
 class SubmissionCreateView(CreateAPIView):
@@ -131,7 +133,20 @@ class SubmissionEvaluateView(RetrieveAPIView):
             submission.total_marks = request.data.get("total_marks")
             submission.feedback = request.data.get("feedback")
 
+            # # Calculate total marks automatically
+            # update_total_marks(submission)
+
+            # submission.evaluation_state = "evaluated"
+
+            # submission.save(update_fields=[
+            # 'feedback',
+            # 'evaluation_state'
+
+            # ])
+
             submission.save()
+
+            update_total_marks(submission)
 
             return Response({
                 "message": "Assessment evaluated successfully",
@@ -141,6 +156,10 @@ class SubmissionEvaluateView(RetrieveAPIView):
                 "status": submission.status,
                 "evaluation_state": submission.evaluation_state
             })
+
+            
+
+    
 
         
 

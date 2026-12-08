@@ -6,3 +6,5 @@ class SubmissionSerializer(serializers.ModelSerializer):
         model=Submission
         fields="__all__"
         read_only_fields=["id","student","assessment","start_time","created_at","updated_at"]
+
+        

@@ -36,6 +36,5 @@ Content-Type: application/json
 Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
 
 {
-    "total_marks": 85,
     "feedback": "Good performance"
 }
