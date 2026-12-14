@@ -14,7 +14,7 @@ Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 {
     "prompt": "Write a Python program to find the factorial of a given number.",
-    "maximum_mark": 10,
+    "maximum_mark": 15,
     "display_order": 3,
     "programming_language": "python",
     "assessment": 1

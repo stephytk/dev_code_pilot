@@ -46,11 +46,24 @@ class AnswerCreateView(CreateAPIView):
 
         question = get_object_or_404(
             Question, id=question_id
+
+
         )
+        if Answer.objects.filter(
+        submission=submission,
+        question=question
+        ).exists():
+            raise ValidationError(
+            "Answer already submitted for this question."
+        )
+
 
         serializer.save(
             submission=submission,
             question=question
+            
+
+        
         )
     
 

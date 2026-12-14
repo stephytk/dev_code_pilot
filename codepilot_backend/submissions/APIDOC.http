@@ -31,7 +31,7 @@ Authorization: Token 3e647301ad945f8b85b61facce7839c27f05ead3
 
 # api call for Admin evaluate marks and feedback  
 ###
-POst http://127.0.0.1:8000/submissions/submit/2/evaluate/
+POST http://127.0.0.1:8000/submissions/submit/2/evaluate/
 Content-Type: application/json
 Authorization: Token 340f51512140d7392f8e3df3e183b5848849c5a6
 
