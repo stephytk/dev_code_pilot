@@ -6,7 +6,7 @@ from question.serializers import QuestionSerializers
 from rest_framework.generics import ListCreateAPIView,RetrieveUpdateDestroyAPIView
 from rest_framework import authentication,permissions
 
-from assessments.permissions import AdminOnly
+from question.permissions import AdminOnly
 
 class QuestionListCreateView(ListCreateAPIView):
 
@@ -14,6 +14,8 @@ class QuestionListCreateView(ListCreateAPIView):
     permission_classes =[AdminOnly]
 
     serializer_class = QuestionSerializers
+
+
 
     def get_queryset(self):
         return Question.objects.filter(

@@ -9,4 +9,21 @@ class AnswerSerializer(serializers.ModelSerializer):
 
         fields="__all__"
 
-        read_only_fields=["id","submission","question","awarded_marks","feedback"]
+        read_only_fields=["id","submission","question"]
+
+
+def validate_awarded_marks(self, value):
+
+        question = self.instance.question
+
+        if value > question.maximum_marks:
+            raise serializers.ValidationError(
+                f"Awarded marks cannot exceed {question.maximum_marks}."
+            )
+
+        if value < 0:
+            raise serializers.ValidationError(
+                "Awarded marks cannot be negative."
+            )
+
+        return value

@@ -6,7 +6,7 @@ class Answer(models.Model):
 
     submission=models.ForeignKey(Submission,on_delete=models.CASCADE,related_name="answer")
 
-    question=models.ForeignKey(Question,on_delete=models.CASCADE,related_name="answer")
+    question = models.ForeignKey(Question,on_delete=models.CASCADE,related_name="answer")
 
     answer_text= models.TextField()
 

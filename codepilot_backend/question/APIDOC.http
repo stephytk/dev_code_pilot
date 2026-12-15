@@ -3,19 +3,18 @@
 ### 
 GET http://127.0.0.1:8000/question/assessments/1/problem/
 Accept: application/json
-Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 
 # api call for create question
 ###
 POST http://127.0.0.1:8000/question/problem/
 Content-Type: application/json
-Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
-
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 {
     "prompt": "Write a Python program to find the factorial of a given number.",
-    "maximum_mark": 15,
+    "maximum_mark": 10,
     "display_order": 3,
     "programming_language": "python",
     "assessment": 1
@@ -25,7 +24,7 @@ Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
 ###
 GET http://127.0.0.1:8000/question/problem/1/
 Accept: application/json
-Authorization: Token  340f51512140d7392f8e3df3e183b5848849c5a6
+Authorization: Token  3e647301ad945f8b85b61facce7839c27f05ead3
 
 
 api call for update questtion

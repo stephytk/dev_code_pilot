@@ -2,13 +2,12 @@
 ###
 GET http://127.0.0.1:8000/assessments/exam/
 Accept: application/json
-Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
-
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 # api call for create assessments
 ###
 POST http://127.0.0.1:8000/assessments/exam/
 Content-Type: application/json
-Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 {
     "title":"java application",
@@ -19,15 +18,15 @@ Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
 
 # api call for retrieve assessment
 ###
-GET http://127.0.0.1:8000/assessments/exam/2/
+GET http://127.0.0.1:8000/assessments/exam/1/
 Accept: application/json
-Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 # api call for update assessment
 ###
 PATCH http://127.0.0.1:8000/assessments/exam/2/
 Content-Type: application/json
-Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
 
 {
     "duration":60
@@ -37,4 +36,4 @@ Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
 ###
 POST http://127.0.0.1:8000/assessments/exam/2/publish/
 Content-Type: application/json
-Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
+Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe

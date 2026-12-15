@@ -1,0 +1,32 @@
+#api call for listing questions
+###
+GET  http://127.0.0.1:8000/answer/submission/1/questions/
+Content-Type: application/json
+Authorization: Token 3e647301ad945f8b85b61facce7839c27f05ead3
+
+
+# api call for answering
+###
+POST http://127.0.0.1:8000/answer/submission/1/questions/2/solution/
+Content-Type: application/json
+Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
+
+{
+     
+     "answer_text":"print hello world",
+     "awarded_marks":20
+     
+}
+
+#api call for editing answers before submission
+###
+PATCH http://127.0.0.1:8000/answer/submission/solution/1/
+Content-Type: application/json
+Authorization: Token 3e647301ad945f8b85b61facce7839c27f05ead3
+
+{
+     "answer_text":"print my second answer"
+}
+
+
+

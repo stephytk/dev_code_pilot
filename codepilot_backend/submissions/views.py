@@ -8,6 +8,7 @@ from assessments.models import Assessment
 
 
 
+
 from submissions.serializers import SubmissionSerializer 
 
 from rest_framework import authentication,permissions
@@ -20,7 +21,15 @@ from submissions.permissions import SubmissionAdminOnly
 
 from rest_framework.response import Response
 
-from .services import update_total_marks
+from submissions.serializers import update_total_marks
+
+from rest_framework.views import APIView
+
+from answer.models import Answer
+
+from django.db.models import Sum
+
+
 
 
 class SubmissionCreateView(CreateAPIView):
@@ -116,55 +125,126 @@ class SubmissionFinalAssessmentView(CreateAPIView):
             })
 
 
-class SubmissionEvaluateView(RetrieveAPIView):
 
-    serializer_class = SubmissionSerializer
-    queryset = Submission.objects.all()
+# class SubmissionEvaluateView(RetrieveAPIView):
+
+#         serializer_class = SubmissionSerializer
+
+#         queryset = Submission.objects.all()
+
+#         authentication_classes = [authentication.TokenAuthentication]
+        
+#         permission_classes = [SubmissionAdminOnly]
+
+
+#         def post(self, request, pk):
+
+
+
+#             try:
+#                 submission = Submission.objects.get(id=pk)
+
+#                 submission.feedback = request.data.get("feedback")
+
+#                 # Calculate total awarded marks
+#                 total_marks =update_total_marks(submission)
+
+#                 # Keep submission status as submitted
+#                 # submission.status = "submitted"
+
+#                 # Update evaluation state
+#                 submission.evaluation_state = "evaluated"
+
+#                 submission.save()
+
+#                 return Response({
+#                     "message": "Assessment evaluated successfully",
+#                     "submission_id": submission.pk,
+#                     "total_marks": submission.total_marks,
+#                     "feedback": submission.feedback,
+#                     "status": submission.status,
+#                     "evaluation_state": submission.evaluation_state
+#                 })
+
+#             except Submission.DoesNotExist:
+#                 return Response({
+#                     "message": "Submission not found"
+#                 }, status=404)
+
+
+class SubmissionEvaluateView(APIView):
 
     authentication_classes = [authentication.TokenAuthentication]
     permission_classes = [SubmissionAdminOnly]
 
     def post(self, request, pk):
-        
-       
-            submission = get_object_or_404(Submission,id=pk)
-            self.check_object_permissions(request, submission)
 
-            submission.total_marks = request.data.get("total_marks")
-            submission.feedback = request.data.get("feedback")
+        submission = get_object_or_404(
+            Submission,
+            id=pk
+        )
 
-            # # Calculate total marks automatically
-            # update_total_marks(submission)
+        # Calculate total marks from Answer model
+        total_marks = Answer.objects.filter(
+            submission=submission
+        ).aggregate(
+            total=Sum('awarded_marks')
+        )['total'] or 0
 
-            # submission.evaluation_state = "evaluated"
+        # Save calculated marks
+        submission.total_marks = total_marks
 
-            # submission.save(update_fields=[
-            # 'feedback',
-            # 'evaluation_state'
+        # Save feedback
+        submission.feedback = request.data.get("feedback", "")
 
-            # ])
+        submission.evaluation_state = "evaluated"
 
-            submission.save()
+        submission.save()
 
-            update_total_marks(submission)
+        return Response({
 
-            return Response({
-                "message": "Assessment evaluated successfully",
-                "submission_id": submission.pk,
-                "total_marks": submission.total_marks,
-                "feedback": submission.feedback,
-                "status": submission.status,
-                "evaluation_state": submission.evaluation_state
-            })
+            "message": "Assessment evaluated successfully",
 
-            
+            "submission_id": submission.pk,
 
-    
+            "total_marks": submission.total_marks,
 
-        
+            "feedback": submission.feedback,
 
-            
-        
+            "status": submission.status,
+
+            "evaluation_state": submission.evaluation_state
+
+        })
+# class EvaluationretrieveView(RetrieveAPIView):
+#     queryset=Submission.objects.all()
+#     serializer_class=SubmissionSerializer
+#     authentication_classes = [authentication.TokenAuthentication]
+#     permission_classes = [IsOwner]
+
+
+class EvaluationretrieveView(APIView):
+
+    authentication_classes = [
+        authentication.TokenAuthentication]
+
+    permission_classes = [OwnerOnly]
+
+    def get(self, request, pk):
+
+        submission = get_object_or_404(
+            Submission,
+            id=pk,
+            student=request.user
+        )
+
+        return Response({
+
+            "total_marks": submission.total_marks,
+
+            "feedback": submission.feedback
+
+        })
 
 
 
