@@ -1,21 +1,20 @@
 # api call for list all questions in an assessment
-
 ### 
 GET http://127.0.0.1:8000/question/assessments/1/problem/
 Accept: application/json
-Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
+Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
 
 
 # api call for create question
 ###
 POST http://127.0.0.1:8000/question/problem/
 Content-Type: application/json
-Authorization: Token 84c82720bc632789df90c1aa45f0be5bfb3672fe
+Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
 
 {
-    "prompt": "Write a Python program to find the factorial of a given number.",
-    "maximum_mark": 10,
-    "display_order": 3,
+    "prompt": "Write a Python program to find anagram.",
+    "maximum_mark": 15,
+    "display_order": 4,
     "programming_language": "python",
     "assessment": 1
 }

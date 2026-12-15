@@ -21,8 +21,6 @@ from submissions.permissions import SubmissionAdminOnly
 
 from rest_framework.response import Response
 
-from submissions.serializers import update_total_marks
-
 from rest_framework.views import APIView
 
 from answer.models import Answer
@@ -195,7 +193,7 @@ class SubmissionEvaluateView(APIView):
         submission.total_marks = total_marks
 
         # Save feedback
-        submission.feedback = request.data.get("feedback", "")
+        submission.feedback = request.data.get("feedback")
 
         submission.evaluation_state = "evaluated"
 
@@ -216,11 +214,6 @@ class SubmissionEvaluateView(APIView):
             "evaluation_state": submission.evaluation_state
 
         })
-# class EvaluationretrieveView(RetrieveAPIView):
-#     queryset=Submission.objects.all()
-#     serializer_class=SubmissionSerializer
-#     authentication_classes = [authentication.TokenAuthentication]
-#     permission_classes = [IsOwner]
 
 
 class EvaluationretrieveView(APIView):
@@ -238,14 +231,21 @@ class EvaluationretrieveView(APIView):
             student=request.user
         )
 
+        answers=Answer.objects.filter(submission=submission)
+
         return Response({
 
             "total_marks": submission.total_marks,
 
-            "feedback": submission.feedback
-
+            "feedback": [
+                {
+                    "question_id": answer.question.id,
+                    "awarded_marks": answer.awarded_marks,
+                    "feedback": answer.feedback
+                }
+                for answer in answers
+            ]
         })
-
 
 
 

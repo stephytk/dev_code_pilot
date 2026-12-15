@@ -2,19 +2,19 @@
 ###
 GET  http://127.0.0.1:8000/answer/submission/1/questions/
 Content-Type: application/json
-Authorization: Token 3e647301ad945f8b85b61facce7839c27f05ead3
+Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
 
 
 # api call for answering
 ###
-POST http://127.0.0.1:8000/answer/submission/1/questions/2/solution/
+POST http://127.0.0.1:8000/answer/submission/1/questions/1/solution/
 Content-Type: application/json
 Authorization: Token 266d69a2a985f4d06913602a11d1bcdc7bbb09c1
 
 {
      
-     "answer_text":"print hello world",
-     "awarded_marks":20
+     "answer_text":"print factorial",
+     "awarded_marks":15
      
 }
 
@@ -26,6 +26,17 @@ Authorization: Token 3e647301ad945f8b85b61facce7839c27f05ead3
 
 {
      "answer_text":"print my second answer"
+}
+
+#api call for admin to evaluate the answer
+###
+PATCH http://127.0.0.1:8000/answer/evaluate/1/
+Content-Type: application/json
+Authorization: Token 7ee2624a0ce0e06cc11c27ef5ac1361e7c6e115e
+
+{
+     "awarded_marks":6,
+     "feedback":"good answer"
 }
 
 
