@@ -10,29 +10,27 @@ class AnswerSerializer(serializers.ModelSerializer):
 
         fields="__all__"
 
-        read_only_fields=["id","submission","question","feedback"]
 
+        read_only_fields=["id","submission","question","awarded_marks","feedback"]
+
+
+class AnswerEvaluationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=Answer
+        fields=["id","awarded_marks","feedback"]
+        read_only_fields=["id"]
 
     def validate_awarded_marks(self, value):
 
-        question_id = self.context['view'].kwargs.get('question_id')
-
-        try:
-            question = Question.objects.get(id=question_id)
-
-        except Question.DoesNotExist:
-            raise serializers.ValidationError(
-                "Question does not exist."
-            )
+        question = self.instance.question
 
         if value > question.maximum_mark:
             raise serializers.ValidationError(
                 f"Awarded marks cannot exceed {question.maximum_mark}."
             )
-
         if value < 0:
             raise serializers.ValidationError(
-                "Awarded marks cannot be negative."
+                "Awarded marks cannot negative."
             )
 
         return value
