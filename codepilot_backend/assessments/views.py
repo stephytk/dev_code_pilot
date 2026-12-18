@@ -22,11 +22,19 @@ class AssessmentListCreateView(ListCreateAPIView):
 
     serializer_class=AssessmentSerializer
 
+    queryset=Assessment.objects.all() 
+
     def get_queryset(self):
         return Assessment.objects.filter(creator=self.request.user)
 
     def perform_create(self, serializer):
         return serializer.save(creator=self.request.user)
+
+    # def get_queryset(self):
+    #     return Assessment.objects.filter(creator=self.request.user)
+
+    # def perform_create(self, serializer):
+    #     return serializer.save(creator=self.request.user)
 
 class AssessmentRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):
     authentication_classes=[authentication.TokenAuthentication]
@@ -48,7 +56,7 @@ class AssessmentPublishView(CreateAPIView):
         try:
             assessment=Assessment.objects.get(id=pk)
 
-            assessment.status="published"
+            assessment.status=True
 
             assessment.save()
 

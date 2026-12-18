@@ -34,3 +34,44 @@ class AnswerEvaluationSerializer(serializers.ModelSerializer):
             )
 
         return value
+
+    # def validate_awarded_marks(self, value):
+
+    #     if self.instance:
+    #         question = self.instance.question
+    #     else:
+    #         question_id = self.initial_data.get('question')
+    #         question = Question.objects.get(id=question_id)
+
+    #     if value > question.maximum_mark:
+    #         raise serializers.ValidationError(
+    #             "Awarded marks cannot exceed maximum marks."
+    #         )
+
+    #     return value
+
+    # def validate_awarded_marks(self, value):
+
+    #     if self.instance is not None:
+    #         question = self.instance.question
+    #     else:
+    #         question_id = self.initial_data.get('question')
+
+    #         if not question_id:
+    #             raise serializers.ValidationError(
+    #                 "Question ID is required."
+    #             )
+
+    #         try:
+    #             question = Question.objects.get(id=question_id)
+    #         except Question.DoesNotExist:
+    #             raise serializers.ValidationError(
+    #                 "Question does not exist."
+    #             )
+
+    #     if value > question.maximum_mark:
+    #         raise serializers.ValidationError(
+    #             "Awarded marks cannot exceed maximum marks."
+    #         )
+
+    #     return value
