@@ -9,7 +9,7 @@ class Question(models.Model):
 
     maximum_mark = models.PositiveIntegerField()
 
-    display_order = models.PositiveIntegerField()
+    display_order = models.PositiveIntegerField(default=1)
 
 
     assessment = models.ForeignKey(Assessment,on_delete=models.CASCADE,related_name='questions')
